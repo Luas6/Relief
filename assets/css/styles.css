@@ -1027,6 +1027,83 @@ a {
   opacity: 1;
   color: var(--color-primary)
 }
+/* Restored editorial content: static, scoped to the home, no reveal effects. */
+.home-root .about-content p,
+.home-root .home-craft-grid p {
+  max-width: 65ch
+}
+.home-root .about-grid > *,
+.home-root .home-craft-grid > * {
+  min-width: 0
+}
+.home-root .about-image img {
+  height: auto;
+  transition: none
+}
+.home-root .about-image:hover img {
+  transform: none
+}
+.home-root .home-story-heading,
+.home-root .home-craft-grid h3 {
+  font-family: var(--font-main);
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: var(--color-primary);
+  margin-bottom: .75rem
+}
+.home-root .home-craft {
+  background: var(--color-bg-alt)
+}
+.home-root .home-craft .section-header {
+  margin-bottom: 40px
+}
+.home-root .home-craft-grid {
+  display: grid;
+  gap: 2rem;
+  max-width: 850px;
+  margin-inline: auto
+}
+.home-root .home-craft-grid p {
+  max-width: none;
+  margin-bottom: 1rem
+}
+.home-root .about-content a:not(.btn) {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: .2em
+}
+.home-root .home-craft-link {
+  margin-top: 2rem
+}
+.home-root .home-craft-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: .2em
+}
+.home-root .faq-item summary::after,
+.home-root .required {
+  color: var(--color-primary)
+}
+.home-root .footer-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .2em
+}
+.home-root .form-group :is(input, textarea) {
+  border-color: #767676
+}
+.home-root .form-group :is(input, textarea):focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px
+}
+.home-root .form-group ::placeholder {
+  color: #666;
+  opacity: 1
+}
 .home-root :is(.service-card, .why-card, .gallery-item, .btn, .nav-cta, .contact-item) {
   transition: transform var(--transition-slow), box-shadow var(--transition-slow), background-color var(--transition-slow), border-color var(--transition-slow)
 }
