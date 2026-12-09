@@ -1043,6 +1043,27 @@ a {
 .home-root .about-image:hover img {
   transform: none
 }
+.home-root .about-project-caption {
+  display: grid;
+  gap: .55rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--color-bg-alt)
+}
+.home-root .about-project-caption h3 {
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: var(--color-primary)
+}
+.home-root .about-project-caption a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em
+}
 .home-root .home-story-heading,
 .home-root .home-craft-grid h3 {
   font-family: var(--font-main);
