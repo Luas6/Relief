@@ -734,6 +734,9 @@ a {
 .faq-answer {
   padding: 0 24px 20px
 }
+#terrasse-effet-bois-pau {
+  scroll-margin-top: 160px
+}
 .bento-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -764,6 +767,10 @@ a {
 }
 .bento-item.wide {
     grid-column: span 2
+}
+#salle-de-bain-douche-italienne,
+#photo-salle-de-bain-douche-italienne {
+  scroll-margin-top: 160px
 }
 .footer-links a:hover,
 .required {
