@@ -30,11 +30,13 @@
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="/assets/css/footer.css">
   <script src="/assets/js/main.js" defer></script>
-</head>
+
+  <link rel="stylesheet" href="/assets/css/accessibility.css"></head>
 <body class="relief-modern">
+  <a class="site-skip" href="/mentions-legales/#contenu">Aller au contenu principal</a>
   <!-- NAVBAR -->
   <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+    <nav aria-label="Navigation principale" class="navbar navbar-expand-lg navbar-light bg-white">
       <div class="container-lg">
         <a class="navbar-brand" href="../">
           <img src="../assets/img/icon.webp" alt="Logo RELIEF" class="nav-logo">
@@ -75,7 +77,7 @@
     </nav>
   </header>
   <!-- CONTENT -->
-  <main class="container my-3">
+  <main class="container my-3" id="contenu" tabindex="-1">
     <div class="card p-4 shadow-sm">
       <h1 class="h2">Informations légales</h1>
       <p><strong>Entreprise :</strong> RELIEF - Pose de carrelage et sols</p>
@@ -132,7 +134,7 @@
     </div>
   </main>
   <!-- FOOTER -->
-  <footer id="footer-principal" class="relief-footer">
+  <footer id="footer-principal" class="site-footer relief-footer">
     <div class="footer-container">
       <div class="footer-grid">
         <section class="footer-intro" aria-label="RELIEF Carreleur">
@@ -176,7 +178,7 @@
     </div>
   </footer>
   <!-- Cookie Consent Banner -->
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Consentement aux cookies" aria-live="polite">
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Consentement aux cookies" hidden>
     <div class="cookie-content">
       <p class="cookie-text">Nous utilisons des cookies pour analyser le trafic et améliorer votre expérience. En
         cliquant sur <strong>Accepter</strong>, vous consentez à l'utilisation de Google Analytics et de Microsoft Clarity, un outil d'analyse de la navigation pouvant produire des cartes de chaleur et des enregistrements de session. <a

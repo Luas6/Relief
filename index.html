@@ -89,15 +89,19 @@
   }
 }
 </script>
+  <link rel="stylesheet" href="/assets/css/accessibility.css">
 </head>
 <body class="home-root">
+  <a class="site-skip" href="#contenu">Aller au contenu principal</a>
   <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-white" id="navbar">
+  <header>
+  <nav aria-label="Navigation principale" class="navbar navbar-expand-lg navbar-light bg-white" id="navbar">
     <div class="nav-container">
       <a href="/" class="nav-brand">
         <img src="assets/img/icon.webp" alt="RELIEF" class="nav-logo" width="192" height="118" decoding="async">
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <a class="site-quick-contact btn btn-outline-relief" href="#contacto">Contact</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-controls="navMenu" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <div class="nav-menu" id="navMenu">
@@ -114,7 +118,8 @@
       </div>
     </div>
   </nav>
-  <main>
+  </header>
+  <main id="contenu" tabindex="-1">
   <!-- Hero -->
   <section class="hero">
     <div class="hero-bg">
@@ -162,7 +167,31 @@
     </div>
   </section>
   <!-- Services -->
-  <section class="services section" id="services">
+  <!-- About -->
+  <section class="about section" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <span class="section-tag">RELIEF</span>
+          <h2 class="section-title" id="about-title">Votre Expert en Carrelage à Pau</h2>
+          <p>RELIEF est une entreprise artisanale établie à Nay, qui intervient à Pau et Nay pour vos projets de carrelage, de faïence et de revêtements de sols.</p>
+          <p>Que vous souhaitiez rénover votre salle de bain, carreler vos terrasses ou vos espaces extérieurs, embellir votre cuisine ou créer un salon unique, vous cherchez un carreleur à Pau pour un travail <strong>précis, esthétique et durable.</strong></p>
+          <p>Nous avons les solutions qu’il vous faut.</p>
+          <p>Découvrez <a href="/services/">nos services de carreleur</a> pour vos sols, vos murs et votre salle de bain, en neuf comme en rénovation.</p>
+          <a href="#contacto" class="btn btn-primary">Demander un devis gratuit et personnalisé</a>
+        </div>
+        <figure class="about-image about-project">
+          <img src="assets/img/obras/primavera4.webp" alt="Terrasse couverte avec un sol en carrelage effet bois" width="3024" height="1703" loading="lazy" decoding="async">
+          <figcaption class="about-project-caption">
+            <h3>Une terrasse carrelée aux alentours de Pau</h3>
+            <p>RELIEF a réalisé ce chantier de A à Z : conception de la terrasse, choix des matériaux, pose du carrelage au sol et finitions.</p>
+            <a href="/galerie/#terrasse-effet-bois-pau">Voir cette terrasse dans la galerie</a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="services section home-service-section" id="services">
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">Pose de carrelage et sols</h2>
@@ -229,30 +258,6 @@
           <p>Aménagements adaptés pour personnes à mobilité réduite.</p>
           <span class="service-link">En savoir plus &rarr;</span>
         </a>
-      </div>
-    </div>
-  </section>
-  <!-- About -->
-  <section class="about section" aria-labelledby="about-title">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-content">
-          <span class="section-tag">RELIEF</span>
-          <h2 class="section-title" id="about-title">Votre Expert en Carrelage à Pau</h2>
-          <p>RELIEF est une entreprise artisanale établie à Nay, qui intervient à Pau et Nay pour vos projets de carrelage, de faïence et de revêtements de sols.</p>
-          <p>Que vous souhaitiez rénover votre salle de bain, carreler vos terrasses ou vos espaces extérieurs, embellir votre cuisine ou créer un salon unique, vous cherchez un carreleur à Pau pour un travail <strong>précis, esthétique et durable.</strong></p>
-          <p>Nous avons les solutions qu’il vous faut.</p>
-          <p>Découvrez <a href="/services/">nos services de carreleur</a> pour vos sols, vos murs et votre salle de bain, en neuf comme en rénovation.</p>
-          <a href="#contacto" class="btn btn-primary">Demander un devis gratuit et personnalisé</a>
-        </div>
-        <figure class="about-image about-project">
-          <img src="assets/img/obras/primavera4.webp" alt="Terrasse couverte avec un sol en carrelage effet bois" width="3024" height="1703" loading="lazy" decoding="async">
-          <figcaption class="about-project-caption">
-            <h3>Une terrasse carrelée aux alentours de Pau</h3>
-            <p>RELIEF a réalisé ce chantier de A à Z : conception de la terrasse, choix des matériaux, pose du carrelage au sol et finitions.</p>
-            <a href="/galerie/#terrasse-effet-bois-pau">Voir cette terrasse dans la galerie</a>
-          </figcaption>
-        </figure>
       </div>
     </div>
   </section>
@@ -383,7 +388,7 @@
             <input type="hidden" name="_next" value="https://www.reliefcarreleur.fr/">
             <div class="form-group">
               <label for="nom">Nom <span class="required">*</span></label>
-              <input type="text" id="nom" name="nom" required>
+              <input type="text" id="nom" name="nom" autocomplete="name" required>
             </div>
             <div class="form-group">
               <label for="contact">Email ou Téléphone <span class="required">*</span></label>
@@ -393,7 +398,7 @@
               <label for="message">Votre projet <span class="required">*</span></label>
               <textarea id="message" name="message" rows="4" required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary w-100">Envoyer ma demande</button>
+            <button type="submit" class="btn btn-primary w-100">Envoyer la demande</button>
           </form>
         </div>
       </div>
@@ -476,41 +481,23 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title" id="craft-title">À propos</h2>
-        <p class="section-desc">Je suis artisan carreleur diplômé, avec plus de 14 ans d’expérience dans le métier. RELIEF intervient à Pau et Nay pour des travaux de revêtements de sols et murs, pour les particuliers et les collectivités, en neuf et en rénovation.</p>
       </div>
       <div class="home-craft-grid">
         <div>
-          <p>Je suis passionné par mon métier et réalise avec précision et efficacité des projets pour les particuliers et les collectivités, en neuf et en rénovation.</p>
-          <p>Si vous cherchez un carreleur, je suis un artisan assidu et consciencieux, soucieux de réaliser des finitions lisses et de haute qualité pour satisfaire mes clients.</p>
-          <p><strong>L’expérience unie au sens de l’organisation</strong> fera la différence pour réussir chacun de vos projets.</p>
-        </div>
-        <div>
-          <h3>Un parcours riche et passionné</h3>
-          <p>Je me suis formé dans trois pays avant de m’établir dans la région de Pau. J’ai obtenu mon diplôme à Lons et perfectionné mon savoir-faire dans les Pyrénées-Atlantiques.</p>
-        </div>
-        <div>
-          <h3>Tradition et Innovation</h3>
-          <p>Ayant appris à carreler au sein de diverses entreprises basées à Pau, j’ai toujours été fasciné par les divers matériaux qui couvrent nos sols et murs, ce qui m’a amené à approfondir mes connaissances sur les techniques qui font partie de ce métier passionnant.</p>
-          <p>« C’est le travail de carreleur et solier, ancien métier des premières civilisations, qui ne cesse d’évoluer et qui retrouve de nos jours l’équilibre parfait entre tradition et innovation. »</p>
-          <p>Nous croyons que chaque projet est unique et mettons un point d’honneur à satisfaire le client.</p>
-        </div>
-        <div>
-          <h3>Pourquoi Choisir un Carreleur à Pau ?</h3>
-          <p>Vous êtes décidé à carreler votre balcon ou à changer ces anciennes lames de bois… Mais au moment de s’y mettre, beaucoup de questions se posent.</p>
-          <p>En effet, le métier de carreleur ou de solier nécessite une technique et une pratique qui s’apprennent sur les chantiers, au fil des années. Découpes, applications de mortiers, fractionnement et calepinages, mais aussi connaissance des normes qui s’imposent pour la durabilité et le bon achèvement des chantiers, peuvent vite se révéler un vrai casse-tête.</p>
-          <p>Opter pour un carreleur à Pau, c’est choisir un professionnel local connaissant la zone et expert de son métier. Nos valeurs reposent sur la qualité des travaux fournis, mais aussi sur le côté humain : nous sommes en interaction avec le client et restons à l’écoute de ses besoins.</p>
+          <p>Je suis Hector Matías Jiménez, artisan carreleur depuis plus de 14 ans. RELIEF est établi à Nay et j’interviens à Pau, à Nay et dans les environs.</p>
+          <p>J’ai obtenu mon diplôme à Lons. Je me suis formé dans trois pays et j’ai appris à carreler au sein d’entreprises basées à Pau.</p>
         </div>
       </div>
     </div>
   </section>
   </main>
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="site-footer footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="/" class="footer-logo">
-            <img src="assets/img/icon.webp" alt="RELIEF" width="192" height="118" loading="lazy" decoding="async">
+            <img src="assets/img/icon.webp" alt="" width="192" height="118" loading="lazy" decoding="async">
             <span>RELIEF</span>
           </a>
           <p>Artisan carreleur basé à Nay, pour vos projets de carrelage, faïence et rénovation de salle de bain à Pau et dans les environs.</p>
@@ -542,7 +529,7 @@
       <div class="footer-bottom">
         <p>© 2026 RELIEF Carreleur</p>
         <a href="/mentions-legales/">Mentions légales</a>
-        <p class="footer-credit">Développé par <img src="assets/img/icon-red-web-charra.png" alt="Web Charra" width="1024" height="1024" loading="lazy" decoding="async"> Web Charra</p>
+        <p class="footer-credit">Développé par <img src="assets/img/icon-red-web-charra.png" alt="" width="1024" height="1024" loading="lazy" decoding="async"> Web Charra</p>
         <p class="footer-credit" style="margin-top:8px;"><a href="#" class="cookie-settings-link" style="font-size:0.8rem;">Gérer les cookies</a></p>
       </div>
     </div>
@@ -551,7 +538,7 @@
   <a href="tel:+33787662055" class="fab fab--phone" aria-label="Appeler RELIEF Carreleur"><img src="/assets/img/phone-mobile.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></a>
   <a href="mailto:reliefcarreleur@gmail.com" class="fab fab--email" aria-label="Envoyer un email à RELIEF Carreleur"><img src="/assets/img/email-mobile.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></a>
   <!-- Cookie Consent Banner -->
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Consentement aux cookies" aria-live="polite">
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Consentement aux cookies" hidden>
     <div class="cookie-content">
       <p class="cookie-text">Nous utilisons des cookies pour analyser le trafic et améliorer votre expérience. En cliquant sur <strong>Accepter</strong>, vous consentez à l'utilisation de Google Analytics et de Microsoft Clarity, un outil d'analyse de la navigation pouvant produire des cartes de chaleur et des enregistrements de session. <a href="/mentions-legales/" target="_blank">En savoir plus</a></p>
       <div class="cookie-actions">

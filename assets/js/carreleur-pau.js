@@ -10,6 +10,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const progressFill = document.getElementById('cpWizardProgress');
     const contactError = document.getElementById('cpContactError');
     let currentStep = 0;
+    const issues = new Map();
+    const clearError = field => {
+      field.removeAttribute('aria-invalid');
+      if (issues.has(field)) issues.get(field).hidden = true;
+    };
+    const showError = (field, text) => {
+      if (!issues.has(field)) {
+        const error = document.createElement('p');
+        error.id = `${field.id || 'cpProjectType'}-validation`;
+        error.className = 'cp-form-error';
+        (field.closest('.cp-choice-grid') || field).after(error);
+        field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
+        issues.set(field, error);
+      }
+      const error = issues.get(field);
+      error.textContent = text;
+      error.hidden = false;
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    };
+    const email = document.getElementById('cpCustomerEmail');
+    const phone = document.getElementById('cpCustomerPhone');
+    wizard.addEventListener('input', event => {
+      if (event.target.type === 'radio') {
+        steps[0].querySelectorAll('input[type="radio"]').forEach(clearError);
+      } else clearError(event.target);
+      if (event.target === email || event.target === phone) {
+        if (!contactError.hidden) clearError(email);
+        contactError.hidden = true;
+      }
+    });
 
     const showStep = (index, moveFocus = false) => {
       currentStep = Math.max(0, Math.min(index, steps.length - 1));
@@ -18,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
       status.textContent = `Étape ${value} sur ${steps.length} · ${['Votre projet', 'Le chantier', 'Vos coordonnées'][currentStep]}`;
       progress.setAttribute('aria-valuenow', String(value));
       progressFill.style.width = `${(value / steps.length) * 100}%`;
-      if (contactError) contactError.hidden = true;
       if (moveFocus) steps[currentStep].querySelector('legend').focus();
     };
 
@@ -29,9 +59,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const back = event.target.closest('[data-wizard-back]');
       if (next) {
         const requiredFields = [...steps[currentStep].querySelectorAll('[required]')];
-        const invalidField = requiredFields.find(field => !field.checkValidity());
+        const invalidField = requiredFields.find(field => !field.validity.valid || !field.value.trim());
         if (invalidField) {
-          invalidField.reportValidity();
+          showError(invalidField, invalidField.type === 'radio' ? 'Choisissez un type de travaux.' : 'Renseignez ce champ pour continuer.');
           return;
         }
         showStep(currentStep + 1, true);
@@ -41,18 +71,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     wizard.addEventListener('submit', event => {
-      const email = document.getElementById('cpCustomerEmail');
-      const phone = document.getElementById('cpCustomerPhone');
+      const invalid = steps.flatMap(step => [...step.querySelectorAll('[required]')]).find(field => !field.validity.valid || !field.value.trim());
+      if (invalid) {
+        event.preventDefault();
+        showStep(steps.indexOf(invalid.closest('[data-wizard-step]')));
+        showError(invalid, invalid.id === 'cpCustomerName' ? 'Indiquez votre nom.' : invalid.type === 'radio' ? 'Choisissez un type de travaux.' : 'Renseignez ce champ pour continuer.');
+        return;
+      }
       if (email.value && !email.checkValidity()) {
         event.preventDefault();
-        email.reportValidity();
+        showError(email, 'Saisissez une adresse e-mail valide, par exemple nom@exemple.fr.');
         return;
       }
       if (!email.value.trim() && !phone.value.trim()) {
         event.preventDefault();
         contactError.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
         email.focus();
         return;
+      }
+      const phoneValue = phone.value.trim();
+      const digits = phoneValue.replace(/\D/g, '').length;
+      if (phoneValue && (!/^[+\d\s().-]+$/.test(phoneValue) || digits < 7 || digits > 15)) {
+        event.preventDefault();
+        showError(phone, 'Saisissez un numéro de téléphone valide, par exemple 06 12 34 56 78.');
       }
     });
   }

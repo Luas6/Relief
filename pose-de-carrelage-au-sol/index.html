@@ -21,11 +21,13 @@
     <link rel="stylesheet" href="../assets/css/styles.css">
     <link rel="stylesheet" href="/assets/css/footer.css">
     <script src="../assets/js/main.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/accessibility.css">
 </head>
 <body class="relief-modern">
+    <a class="site-skip" href="/pose-de-carrelage-au-sol/#contenu">Aller au contenu principal</a>
     <!-- NAVBAR -->
     <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <nav aria-label="Navigation principale" class="navbar navbar-expand-lg navbar-light bg-white">
             <div class="container-lg">
                 <a class="navbar-brand" href="../">
                     <img src="../assets/img/icon.webp" alt="Logo RELIEF" class="nav-logo">
@@ -88,7 +90,7 @@
             </ol>
         </div>
     </nav>
-    <main role="main">
+    <main id="contenu" tabindex="-1">
         <!-- CONTENT -->
         <section class="container py-5">
             <div class="row align-items-center justify-content-evenly">
@@ -143,17 +145,17 @@
                 <div class="row justify-content-center align-items-center">
                     <a href="tel:+33787662055"
                         class="col-md-5 d-flex align-items-center contacto-item text-decoration-none link-secondary">
-                        <img src="../assets/img/phone.webp" alt="Téléphone" class="contact-icon">
+                        <img src="../assets/img/phone.webp" alt="" class="contact-icon">
                         <div class="ms-3">
-                            <h3 class="mb-1">Téléphone</h3>
+                            <strong class="site-contact-label mb-1">Téléphone</strong>
                             <span>07 87 66 20 55</span>
                         </div>
                     </a>
                     <a href="mailto:reliefcarreleur@gmail.com"
                         class="col-md-5 d-flex align-items-center contacto-item text-decoration-none link-secondary">
-                        <img src="../assets/img/email.webp" alt="Email" class="contact-icon">
+                        <img src="../assets/img/email.webp" alt="" class="contact-icon">
                         <div class="ms-3">
-                            <h3 class="mb-1">E-Mail</h3>
+                            <strong class="site-contact-label mb-1">E-Mail</strong>
                             <span>reliefcarreleur@gmail.com</span>
                         </div>
                     </a>
@@ -171,7 +173,7 @@
                     <input type="hidden" name="_next" value="https://www.reliefcarreleur.fr/">
                     <div class="mb-3 form-group">
                         <label for="nom" class="form-label">Nom <span class="required">*</span></label>
-                        <input type="text" id="nom" name="nom" class="form-control" required>
+                        <input type="text" id="nom" name="nom" autocomplete="name" class="form-control" required>
                     </div>
                     <div class="mb-3 form-group">
                         <label for="contact" class="form-label">Email ou Téléphone <span
@@ -182,7 +184,7 @@
                         <label for="message" class="form-label">Message <span class="required">*</span></label>
                         <textarea id="message" name="message" class="form-control" rows="4" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Envoyer</button>
+                    <button type="submit" class="btn btn-primary w-100">Envoyer la demande</button>
                 </form>
             </div>
         </section>
@@ -215,7 +217,7 @@
     "description": "Service de pose de carrelage au sol pour intérieurs et extérieurs : grès cérame, mosaïque, carreaux ciment, effet bois."
   }
   </script>
-    <footer id="footer-principal" class="relief-footer">
+    <footer id="footer-principal" class="site-footer relief-footer">
         <div class="footer-container">
             <div class="footer-grid">
                 <section class="footer-intro" aria-label="RELIEF Carreleur">
@@ -265,7 +267,7 @@
                 height="28" loading="lazy" decoding="async"></a>
     </footer>
     <!-- Cookie Consent Banner -->
-    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Consentement aux cookies" aria-live="polite">
+    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Consentement aux cookies" hidden>
         <div class="cookie-content">
             <p class="cookie-text">Nous utilisons des cookies pour analyser le trafic et améliorer votre expérience. En
                 cliquant sur <strong>Accepter</strong>, vous consentez à l'utilisation de Google Analytics et de Microsoft Clarity, un outil d'analyse de la navigation pouvant produire des cartes de chaleur et des enregistrements de session. <a

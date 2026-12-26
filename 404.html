@@ -34,7 +34,6 @@
       color: var(--color-primary);
       line-height: 1;
       margin-bottom: 16px;
-      opacity: 0.15;
     }
     .error-title {
       font-family: var(--font-main);
@@ -97,14 +96,18 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/accessibility.css">
 </head>
 <body class="home-root">
-  <nav class="navbar navbar-expand-lg navbar-light bg-white" id="navbar navbar-expand-lg navbar-light bg-white">
+  <a class="site-skip" href="#contenu">Aller au contenu principal</a>
+  <header>
+  <nav aria-label="Navigation principale" class="navbar navbar-expand-lg navbar-light bg-white" id="navbar">
     <div class="nav-container">
       <a href="/" class="nav-brand">
         <img src="assets/img/icon.webp" alt="RELIEF" class="nav-logo">
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <a class="site-quick-contact btn btn-outline-relief" href="/#contacto">Contact</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-controls="navMenu" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <div class="nav-menu" id="navMenu">
@@ -121,7 +124,8 @@
       </div>
     </div>
   </nav>
-  <main>
+  </header>
+  <main id="contenu" tabindex="-1">
     <section class="error-page">
       <svg class="error-illustration float-animation" viewBox="0 0 400 300" fill="none"
         xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img">
@@ -146,7 +150,7 @@
         <a href="/" class="btn btn-primary">Retour à l'accueil</a>
         <a href="#contacto" class="btn btn-outline-relief">Demander un devis</a>
       </div>
-      <nav class="error-links" aria-label="Navigation principale">
+      <nav class="error-links" aria-label="Liens de dépannage">
         <a href="/pose-de-carrelage-au-sol/" class="error-link">Carrelage au sol</a>
         <a href="/pose-de-carrelage-mural/" class="error-link">Carrelage mural</a>
         <a href="/salles-de-bain/" class="error-link">Salles de bain</a>
@@ -158,19 +162,19 @@
       </nav>
     </section>
   </main>
-  <footer class="footer">
+  <footer class="site-footer footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="/" class="footer-logo">
-            <img src="assets/img/icon.webp" alt="RELIEF">
+            <img src="assets/img/icon.webp" alt="">
             <span>RELIEF</span>
           </a>
           <p>Artisan carreleur basé à Nay, pour vos projets de carrelage, faïence et rénovation de salle de bain à Pau
             et dans les environs.</p>
         </div>
         <div class="footer-links">
-          <h4>Nos services</h4>
+          <h2>Nos services</h2>
           <ul>
             <li><a href="/pose-de-carrelage-au-sol/">Carrelage au sol</a></li>
             <li><a href="/carrelage-terrasse-exterieur/">Carrelage terrasse extérieur</a></li>
@@ -183,7 +187,7 @@
           </ul>
         </div>
         <div class="footer-contact">
-          <h4>Contact</h4>
+          <h2>Contact</h2>
           <ul>
             <li><a href="tel:+33787662055">07 87 66 20 55</a></li>
             <li><a href="mailto:reliefcarreleur@gmail.com">reliefcarreleur@gmail.com</a></li>
@@ -194,7 +198,7 @@
       <div class="footer-bottom">
         <p>© 2026 RELIEF Carreleur</p>
         <a href="/mentions-legales/">Mentions légales</a>
-        <p class="footer-credit">Développé par <img src="assets/img/icon-red-web-charra.png" alt="Web Charra"> Web
+        <p class="footer-credit">Développé par <img src="assets/img/icon-red-web-charra.png" alt=""> Web
           Charra</p>
         <p class="footer-credit" style="margin-top:8px;"><a href="#" class="cookie-settings-link"
             style="font-size:0.8rem;">Gérer les cookies</a></p>
@@ -208,7 +212,7 @@
         height="28" loading="lazy" decoding="async"></a>
   </footer>
   <!-- Cookie Consent Banner -->
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Consentement aux cookies" aria-live="polite">
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Consentement aux cookies" hidden>
     <div class="cookie-content">
       <p class="cookie-text">Nous utilisons des cookies pour analyser le trafic et améliorer votre expérience. En
         cliquant sur <strong>Accepter</strong>, vous consentez à l'utilisation de Google Analytics et de Microsoft Clarity, un outil d'analyse de la navigation pouvant produire des cartes de chaleur et des enregistrements de session. <a

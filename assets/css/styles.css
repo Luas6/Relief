@@ -438,7 +438,7 @@ a {
 }
 .trust-bar {
   color: #fff;
-  padding: 40px 0
+  padding: 20px 0
 }
 .trust-grid {
   display: grid;
@@ -450,7 +450,7 @@ a {
   flex-direction: column;
   gap: 4px;
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 12px 24px;
   border: 2px solid transparent;
   transition: border-color var(--transition-slow), box-shadow var(--transition-slow), transform var(--transition-slow)
 }
@@ -720,15 +720,21 @@ a {
 .faq-item summary {
   color: var(--color-text-light)
 }
+.home-root .process.section {
+  padding-block: clamp(32px, 5vw, 64px)
+}
+.home-root .process .section-header {
+  margin-bottom: clamp(20px, 3vw, 36px)
+}
 .process-steps {
   display: grid;
-  gap: 32px;
+  gap: 24px;
   position: relative
 }
 .process-step {
   position: relative;
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 12px 16px;
   border: 2px solid transparent;
   transition: border-color var(--transition-slow), box-shadow var(--transition-slow)
 }
@@ -743,7 +749,7 @@ a {
   font-weight: 700;
   opacity: .8;
   line-height: 1;
-  margin-bottom: 16px
+  margin-bottom: 10px
 }
 .process-step h3 {
   font-size: 1.3rem
@@ -833,6 +839,11 @@ a {
   gap: 60px;
   align-items: start
 }
+@media (max-width: 767.98px) {
+  .row:has(> .contacto-item) {
+    row-gap: 6px
+  }
+}
 .contact-icon {
   width: 50px;
   font-size: 1.5rem
@@ -881,18 +892,17 @@ a {
 .form-group textarea {
   width: 100%;
   padding: 14px 16px;
-  border: 2px solid var(--color-border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
   font-family: var(--font-body);
   font-size: 1rem;
   transition: var(--transition);
-  background: var(--color-bg-alt)
+  background: #fff
 }
 .form-group input:focus,
 .form-group textarea:focus {
   outline: 0;
-  border-color: var(--color-accent);
-  background: #fff
+  border-color: var(--color-accent)
 }
 .footer {
   background: var(--color-primary);
@@ -971,7 +981,6 @@ a {
   width: auto
 }
 @media (max-width:992px) {
-  .process-steps,
   .services-grid,
   .why-grid {
     grid-template-columns: repeat(2, 1fr)
@@ -982,8 +991,21 @@ a {
   .services-grid > :nth-child(n+5) {
     grid-column: auto;
   }
+  @supports (grid-template-rows: subgrid) {
+    .why-card {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0
+    }
+    .why-card h3,
+    .why-card p {
+      align-self: start
+    }
+  }
   .process-steps {
-    gap: 40px
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px
   }
   .about-grid,
   .contact-grid {
@@ -991,7 +1013,7 @@ a {
     gap: 40px
   }
   .trust-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px
   }
   .footer-grid {
@@ -1033,10 +1055,45 @@ a {
   }
 }
 @media (max-width:480px) {
-  .process-steps,
-  .trust-grid,
+  .why-us .section-header {
+    margin-bottom: 24px
+  }
   .why-grid {
-    grid-template-columns: 1fr
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px
+  }
+  .why-card {
+    padding: 14px 8px;
+    overflow-wrap: anywhere
+  }
+  .why-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 8px
+  }
+  .why-card h3 {
+    font-size: 1.05rem
+  }
+  .process-steps {
+    gap: 12px
+  }
+  .process-step {
+    padding: 8px 6px
+  }
+  .step-number {
+    font-size: clamp(2rem, 8vw, 2.75rem)
+  }
+  .process-step h3 {
+    font-size: 1.1rem
+  }
+  .trust-grid {
+    gap: 12px
+  }
+  .trust-item {
+    padding: 8px 6px
+  }
+  .trust-number {
+    font-size: clamp(1.6rem, 8vw, 2rem)
   }
 }
 .home-root .navbar,
@@ -1074,6 +1131,15 @@ a {
 }
 .home-root .faq-item summary:focus-visible {
   outline-offset: -4px
+}
+.home-root main > .section {
+  padding-block: clamp(32px, 4vw, 56px)
+}
+.home-root main > .section :where(.section-header) {
+  margin-bottom: clamp(24px, 3vw, 40px)
+}
+.home-root main > .faq {
+  background-color: #f4f4f8
 }
 .home-root section[id] {
   scroll-margin-top: 96px
@@ -1200,11 +1266,6 @@ a {
 }
 .home-root .form-group :is(input, textarea) {
   border-color: #767676
-}
-.home-root .form-group :is(input, textarea):focus {
-  border-color: var(--color-primary);
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px
 }
 .home-root .form-group ::placeholder {
   color: #666;
