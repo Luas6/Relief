@@ -341,6 +341,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const banner = document.getElementById('cookieBanner');
   let settingsOpener;
   if (banner) document.querySelector('main')?.before(banner);
+  function updateCookieClearance() {
+    root.style.setProperty('--site-cookie-height', `${banner.hidden ? 0 : banner.offsetHeight}px`);
+  }
+  if (banner && 'ResizeObserver' in window) new ResizeObserver(updateCookieClearance).observe(banner);
+  document.addEventListener('focusin', event => {
+    if (!banner || banner.hidden || event.target.closest('.cookie-banner, .site-skip, .navbar, .cp-header, dialog')) return;
+    if (event.target.getBoundingClientRect().bottom + 6 > banner.getBoundingClientRect().top) {
+      event.target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  });
   function showCookieBanner(opener = null) {
     if (!banner) return;
     if (opener && !banner.contains(opener)) {
@@ -348,13 +358,15 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelector('footer')?.before(banner);
     }
     banner.hidden = false;
+    updateCookieClearance();
     if (opener) banner.querySelector('[data-cookie-reject]')?.focus();
   }
   function hideCookieBanner() {
     if (!banner) return;
     const returnFocus = banner.contains(document.activeElement);
     banner.hidden = true;
-    if (returnFocus) (settingsOpener || document.querySelector('main'))?.focus();
+    updateCookieClearance();
+    if (returnFocus) (settingsOpener || document.querySelector('main'))?.focus({ preventScroll: true });
     settingsOpener = null;
   }
   function handleCookieAccept() {

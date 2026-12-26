@@ -1,6 +1,6 @@
 /* Shared interaction and reflow rules, loaded after the page styles. */
 [hidden] { display: none !important; }
-html { --site-header-height: 88px; scroll-padding-block-start: var(--site-header-height); }
+html { --site-header-height: 88px; --site-cookie-height: 0px; scroll-padding-block: var(--site-header-height) var(--site-cookie-height); }
 .site-modal-open, .site-modal-open body { overflow: hidden; overscroll-behavior: none; }
 .site-skip {
   position: fixed;
@@ -38,7 +38,8 @@ main[tabindex]:focus { outline-offset: -4px; }
 .site-footer .footer-bottom { padding-bottom: 1.25rem; }
 .site-footer { border-block-start: 3px solid var(--color-accent); }
 .site-footer.footer, .site-footer.cp-footer { background-color: #25252e; }
-.site-footer .footer-links ul { padding-inline-start: 0; }
+.site-footer :is(.footer-links, .footer-contact) ul { padding-inline-start: 0; }
+.site-footer .footer-contact ul { list-style: none; }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer :is(.footer-links, .footer-contact) h2 { margin-bottom: .65rem; }
 .site-footer .footer-grid { padding-block-end: 2rem; }
@@ -108,12 +109,25 @@ main[tabindex]:focus { outline-offset: -4px; }
 .site-viewer img { display: block; width: 100%; height: auto; max-height: max(80px, calc(100dvh - 9rem)); object-fit: contain; }
 .site-viewer figcaption { margin-top: .5rem; padding: 0 .5rem .25rem; }
 
-.cookie-banner { position: static; transform: none; transition: none; padding: .9rem 1rem; border-block: 1px solid var(--color-border); }
+.cookie-banner {
+  position: fixed;
+  inset: auto 0 0;
+  max-block-size: 45vh;
+  max-block-size: 45dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: none;
+  transition: none;
+  padding: .9rem 1rem max(.9rem, env(safe-area-inset-bottom));
+  border-block: 1px solid var(--color-border);
+}
 .cookie-banner .cookie-text { min-inline-size: 0; margin: 0; }
 .cookie-banner .cookie-text a { color: #404082; }
 .cookie-banner .cookie-btn { min-block-size: 44px; }
 .cookie-banner .cookie-link { margin: 0; }
-body:has(.navbar):not(:has(.breadcrumb-nav)) > .cookie-banner:has(+ main) { margin-block-start: var(--site-header-height); }
+/* Leave room to scroll the last footer links above the fixed banner. */
+body:has(.cookie-banner:not([hidden])) { padding-block-end: var(--site-cookie-height); }
+body:has(.cookie-banner:not([hidden])) .fab { display: none !important; }
 /* Contact is available in the header/footer; keep floating shortcuts only in a wide gutter. */
 @media (width < 1440px), (height < 500px) { .fab { display: none !important; } }
 
