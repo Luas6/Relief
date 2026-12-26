@@ -142,7 +142,58 @@ a {
   left: 0;
   right: 0;
   z-index: 1000;
-  transition: box-shadow .2s
+  transition: box-shadow .2s, translate .2s ease-out
+}
+.navbar.nav-scroll-hidden:not(:has(:focus-visible)) {
+  translate: 0 calc(-100% - 12px);
+  pointer-events: none
+}
+@media (max-width: 575px) {
+  /* Keep the interior navbar controls on one row; the menu opens underneath. */
+  .navbar > .container-lg:has(> .navbar-brand) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 6px
+  }
+  .navbar > .container-lg > .navbar-brand {
+    justify-self: start;
+    min-width: 0;
+    max-width: 100%;
+    margin-inline-end: 0
+  }
+  .navbar > .container-lg > .navbar-brand .nav-logo {
+    max-width: 100%;
+    object-fit: contain
+  }
+  .navbar > .container-lg > .navbar-brand + .btn {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline: 0 !important;
+    padding: 0
+  }
+  .navbar > .container-lg > .ms-auto:has(> .navbar-toggler) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap
+  }
+  .navbar > .container-lg > .ms-auto > .btn,
+  .navbar > .container-lg > .ms-auto > .navbar-toggler {
+    min-height: 44px;
+    padding-inline: .5rem
+  }
+  .navbar > .container-lg > .ms-auto > .btn {
+    display: inline-flex;
+    align-items: center;
+    font-size: .95rem
+  }
+  .navbar > .container-lg > .navbar-collapse {
+    grid-column: 1 / -1;
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto
+  }
 }
 .nav-item {
   align-content: center;

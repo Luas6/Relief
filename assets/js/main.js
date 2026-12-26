@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const navbar = document.getElementById('navbar');
+  const navbar = document.querySelector('.navbar');
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -7,9 +7,31 @@ document.addEventListener('DOMContentLoaded', () => {
   // NAVBAR SCROLL EFFECT
   // =========================
   if (navbar) {
+    const scrollPosition = () => Math.max(0, Math.min(window.scrollY,
+      document.documentElement.scrollHeight - window.innerHeight));
+    let reference = scrollPosition();
+    let frame = 0;
+
+    const updateNavbar = () => {
+      frame = 0;
+      const current = scrollPosition();
+      const delta = current - reference;
+      const expanded = navbar.querySelector('button[aria-expanded="true"]');
+      navbar.classList.toggle('scrolled', current > 50);
+
+      if (current <= navbar.offsetHeight || expanded?.getClientRects().length) {
+        navbar.classList.remove('nav-scroll-hidden');
+      } else if (Math.abs(delta) >= 8) {
+        navbar.classList.toggle('nav-scroll-hidden', delta > 0);
+      } else {
+        return;
+      }
+      reference = current;
+    };
+
     window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
+      if (!frame) frame = requestAnimationFrame(updateNavbar);
+    }, { passive: true });
   }
   // =========================
   // MOBILE MENU - Unified for all pages
@@ -19,22 +41,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!toggleBtn || !menuEl) return;
     const closeMenu = () => {
       menuEl.classList.remove('active');
-      if (!isBootstrap) {
-        toggleBtn.classList.remove('active');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-      } else {
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        // Bootstrap collapse will handle the rest via data-bs-toggle removal
-      }
+      if (isBootstrap) menuEl.classList.remove('show');
+      else toggleBtn.classList.remove('active');
+      toggleBtn.setAttribute('aria-expanded', 'false');
     };
     const openMenu = () => {
       menuEl.classList.add('active');
-      if (!isBootstrap) {
-        toggleBtn.classList.add('active');
-        toggleBtn.setAttribute('aria-expanded', 'true');
-      } else {
-        toggleBtn.setAttribute('aria-expanded', 'true');
-      }
+      if (isBootstrap) menuEl.classList.add('show');
+      else toggleBtn.classList.add('active');
+      toggleBtn.setAttribute('aria-expanded', 'true');
     };
     const toggleMenu = () => {
       const isOpen = menuEl.classList.contains('active');
